@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GloopAI: AI-powered video ranking and batch generation tool. Turn raw clips into viral ranked videos instantly with smart automation.">
+    <meta name="theme-color" content="#0a0e27">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data:; media-src https:; script-src 'self' https: 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'; frame-src https://www.youtube.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <title>GloopAI - Turn Raw Clips into Viral Ranked Videos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4d 50%, #0d1b3d 100%);
+            background-attachment: fixed;
+            color: #e5e7eb;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .glow-card {
+            background: linear-gradient(135deg, rgba(26, 31, 77, 0.8) 0%, rgba(13, 27, 61, 0.8) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glow-card:hover {
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #a78bfa;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1.5px solid #a78bfa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(167, 139, 250, 0.1);
+            color: #c4b5fd;
+            border-color: #c4b5fd;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .step-connector {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.5) 0%, transparent 100%);
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 24px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #f3f4f6;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: #a78bfa;
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 16px;
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+            width: 24px;
+            height: 24px;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: linear-gradient(180deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 77, 0.7) 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .pricing-card {
+            border: 2px solid rgba(139, 92, 246, 0.4);
+            background: linear-gradient(135deg, rgba(26, 31, 77, 0.9) 0%, rgba(13, 27, 61, 0.9) 100%);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+        }
+
+        .price-amount {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(26, 31, 77, 0.95) 0%, rgba(13, 27, 61, 0.95) 100%);
+            margin: auto;
+            padding: 40px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-btn {
+            color: #9ca3af;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s ease;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #a78bfa;
+        }
+
+        .modal-body {
+            color: #d1d5db;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .modal-body h3 {
+            color: #f3f4f6;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .modal-body ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+
+        .modal-body p {
+            margin-bottom: 16px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        /* Scrollbar styling */
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(139, 92, 246, 0.05);
+            border-radius: 4px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 4px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.5);
+        }
+
+        /* Pulsing glow animation */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(249, 115, 22, 0.4), inset 0 0 20px rgba(249, 115, 22, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(249, 115, 22, 0.6), inset 0 0 20px rgba(249, 115, 22, 0.2);
+            }
+        }
+
+        /* Pricing badge styles */
+        .badge-launch {
+            background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            animation: pulse-glow 2s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(249, 115, 22, 0.5);
+        }
+
+        .badge-coming {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(99, 102, 241, 0.15) 100%);
+            color: #c4b5fd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1.5px solid rgba(191, 165, 253, 0.4);
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .price-label {
+            font-size: 12px;
+            color: #9ca3af;
+            font-weight: 600;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: #6b7280;
+            font-size: 18px;
+            margin-right: 8px;
+            opacity: 0.7;
+        }
+
+        .price-new {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(249, 191, 36, 0.2);
+        }
+
+        .price-container {
+            margin-bottom: 8px;
+        }
+
+        .price-savings {
+            font-size: 13px;
+            font-weight: 700;
+            color: #34d399;
+            margin-top: 4px;
+        }
+
+        .price-subtitle {
+            color: #d1d5db;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 8px;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .urgency-text {
+            color: #fecaca;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.15) 0%, rgba(249, 115, 22, 0.1) 100%);
+            border-radius: 8px;
+            border: 1.5px solid rgba(249, 115, 22, 0.3);
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.1);
+            line-height: 1.5;
+        }
+
+        .btn-disabled {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(99, 102, 241, 0.1) 100%);
+            color: #a78bfa;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1.5px solid rgba(191, 165, 253, 0.3);
+            cursor: not-allowed;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background-clip: padding-box;
+        }
+
+        .macos-card {
+            border: 2px solid rgba(139, 92, 246, 0.25) !important;
+            background: linear-gradient(135deg, rgba(26, 31, 77, 0.8) 0%, rgba(13, 27, 61, 0.8) 100%) !important;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.08) !important;
+            backdrop-filter: blur(5px);
+        }
+
+        .macos-subtitle {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">
+                    GloopAI
+                </div>
+                
+                <div class="hidden md:flex gap-8 items-center">
+                    <a href="#home" class="text-gray-300 hover:text-purple-400 transition duration-300">Home</a>
+                    <a href="#features" class="text-gray-300 hover:text-purple-400 transition duration-300">Why Use GloopAI</a>
+                    <a href="#preview" class="text-gray-300 hover:text-purple-400 transition duration-300">Preview</a>
+                    <a href="#walkthrough" class="text-gray-300 hover:text-purple-400 transition duration-300">How It Works</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-purple-400 transition duration-300">Pricing</a>
+                    <a href="#faq" class="text-gray-300 hover:text-purple-400 transition duration-300">FAQ</a>
+                </div>
+
+                <a href="https://tanyan61.gumroad.com/l/dsyuoz" class="btn-primary hidden md:inline-block" target="_blank" rel="noopener noreferrer">Buy Now</a>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-purple-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-3">
+                <a href="#home" class="block text-gray-300 hover:text-purple-400 transition duration-300">Home</a>
+                <a href="#features" class="block text-gray-300 hover:text-purple-400 transition duration-300">Features</a>
+                <a href="#preview" class="block text-gray-300 hover:text-purple-400 transition duration-300">Preview</a>
+                <a href="#how-it-works" class="block text-gray-300 hover:text-purple-400 transition duration-300">How It Works</a>
+                <a href="#pricing" class="block text-gray-300 hover:text-purple-400 transition duration-300">Pricing</a>
+                <a href="#faq" class="block text-gray-300 hover:text-purple-400 transition duration-300">FAQ</a>
+                <a href="https://tanyan61.gumroad.com/l/dsyuoz" class="btn-primary w-full" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 py-20 hero-gradient relative overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute w-96 h-96 bg-purple-500 rounded-full mix-blend-screen filter blur-3xl opacity-10 top-20 left-20"></div>
+            <div class="absolute w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-10 bottom-20 right-20"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Turn Raw Clips into <span class="bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">Viral Ranked Videos</span> — Instantly
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
+                Automate your content workflow with AI-powered ranking, editing, and batch generation.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="pricing-card rounded-xl p-8">
+                    <div class="mb-6 flex items-center justify-between">
+                        <h3 class="text-2xl font-bold">Windows Version</h3>
+                        <span class="badge-launch">Launch Offer</span>
+                    </div>
+
+                    <div class="mb-8 text-center">
+                        <div class="price-label">Regular price</div>
+                        <div class="price-old">$50</div>
+                        <div class="price-new">$20</div>
+                        <div class="price-savings">You save 60%</div>
+                        <div class="price-subtitle">Early users get lifetime access at this price</div>
+                    </div>
+
+                    <ul class="space-y-4 mb-8 text-left text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1">•</span>
+                            <span>1 device license</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1">•</span>
+                            <span>Full access to all features</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1">•</span>
+                            <span>Instant download after purchase</span>
+                        </li>
+                    </ul>
+
+                    <div class="urgency-text">Price increases soon. Early access closes once spots fill.</div>
+
+                    <a href="https://tanyan61.gumroad.com/l/dsyuoz" class="btn-primary w-full text-lg mt-6 inline-block hover:scale-105 transition-transform" target="_blank" rel="noopener noreferrer">Buy Now</a>
+                </div>
+
+                <div class="pricing-card rounded-xl p-8 macos-card">
+                    <div class="mb-6 flex items-center justify-between">
+                        <h3 class="text-2xl font-bold">macOS Version</h3>
+                        <span class="badge-coming">Coming Soon</span>
+                    </div>
+
+                    <p class="text-gray-300 leading-relaxed mb-4 font-medium">macOS version is in final stages</p>
+                    <p class="text-gray-300 leading-relaxed mb-6">Be among the first to access it</p>
+                    <p class="macos-subtitle">Windows version available now</p>
+
+                    <button class="btn-disabled mt-8">Coming Soon</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Section -->
+    <section id="preview" class="py-20 px-6 bg-gradient-to-b from-transparent to-blue-900/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">This Is What Smart Creators Are Using Right Now</h2>
+            <p class="text-center text-gray-400 text-lg mb-12">See why GloopAI is becoming the go-to tool for creating viral content faster.</p>
+
+            <div class="max-w-4xl mx-auto">
+                <iframe width="100%" height="600" src="https://www.youtube.com/embed/H7BecDAxn0A" title="GloopAI Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen sandbox="allow-scripts allow-same-origin" class="rounded-2xl shadow-2xl border border-purple-500/20"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6 bg-gradient-to-b from-transparent to-blue-900/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Powerful Features</h2>
+            <p class="text-center text-gray-400 text-lg mb-16 max-w-2xl mx-auto">Everything you need to create viral content at scale</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glow-card p-8 rounded-xl">
+                    <div class="feature-icon mb-6">⚡</div>
+                    <h3 class="text-xl font-bold mb-3">Batch Video Generation</h3>
+                    <p class="text-gray-400">Process multiple clips simultaneously with lightning-fast rendering</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glow-card p-8 rounded-xl">
+                    <div class="feature-icon mb-6">🎯</div>
+                    <h3 class="text-xl font-bold mb-3">Smart Ranking System</h3>
+                    <p class="text-gray-400">AI automatically ranks and organizes your best content for virality</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glow-card p-8 rounded-xl">
+                    <div class="feature-icon mb-6">✏️</div>
+                    <h3 class="text-xl font-bold mb-3">Manual Text Control</h3>
+                    <p class="text-gray-400">Fine-tune every detail with precise text and layout adjustments</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glow-card p-8 rounded-xl">
+                    <div class="feature-icon mb-6">🚀</div>
+                    <h3 class="text-xl font-bold mb-3">Fast Re-render Workflow</h3>
+                    <p class="text-gray-400">Iterate quickly with instant re-render capabilities for perfection</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glow-card p-8 rounded-xl">
+                    <div class="feature-icon mb-6">📦</div>
+                    <h3 class="text-xl font-bold mb-3">Efficient Batch Processing</h3>
+                    <p class="text-gray-400">Work with multiple clips in a single workflow with structured organization.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glow-card p-8 rounded-xl">
+                    <div class="feature-icon mb-6">📤</div>
+                    <h3 class="text-xl font-bold mb-3">Fast Export</h3>
+                    <p class="text-gray-400">Quickly export your final videos in a ready-to-use format.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Walkthrough Section -->
+    <section id="walkthrough" class="py-20 px-6 bg-gradient-to-b from-transparent to-blue-900/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">How GloopAI Turns Raw Clips Into Viral Content</h2>
+            <p class="text-center text-gray-400 text-lg mb-12">A quick walkthrough of how simple it is to go from idea to finished content in minutes.</p>
+
+            <div class="max-w-4xl mx-auto">
+                <iframe width="100%" height="600" src="https://www.youtube.com/embed/v6aWSRrqHjM" title="Create Viral Content on Autopilot with GloopAI (No Skills Needed)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen sandbox="allow-scripts allow-same-origin" class="rounded-2xl shadow-2xl border border-purple-500/20"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">How It Works</h2>
+            <p class="text-center text-gray-400 text-lg mb-16">Simple 5-step process to create viral content</p>
+
+            <div class="space-y-12">
+                <!-- Step 1 -->
+                <div class="flex gap-8 items-start">
+                    <div class="flex flex-col items-center">
+                        <div class="step-number">1</div>
+                        <div class="step-connector hidden md:block"></div>
+                    </div>
+                    <div class="pt-2 flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Import Your Clips</h3>
+                        <p class="text-gray-400 text-lg">Drag and drop your raw video files into GloopAI. Support for all major formats with batch import capabilities.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex gap-8 items-start">
+                    <div class="flex flex-col items-center">
+                        <div class="step-number">2</div>
+                        <div class="step-connector hidden md:block"></div>
+                    </div>
+                    <div class="pt-2 flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Generate Ranked Videos</h3>
+                        <p class="text-gray-400 text-lg">Let AI analyze your clips and automatically generate ranked versions optimized for maximum engagement.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex gap-8 items-start">
+                    <div class="flex flex-col items-center">
+                        <div class="step-number">3</div>
+                        <div class="step-connector hidden md:block"></div>
+                    </div>
+                    <div class="pt-2 flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Preview Outputs</h3>
+                        <p class="text-gray-400 text-lg">Review all generated variations in real-time with instant previews of text overlays, effects, and layouts.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex gap-8 items-start">
+                    <div class="flex flex-col items-center">
+                        <div class="step-number">4</div>
+                        <div class="step-connector hidden md:block"></div>
+                    </div>
+                    <div class="pt-2 flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Adjust Text and Layout</h3>
+                        <p class="text-gray-400 text-lg">Customize fonts, colors, positioning, and effects with intuitive controls. No editing experience required.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="flex gap-8 items-start">
+                    <div class="flex flex-col items-center">
+                        <div class="step-number">5</div>
+                    </div>
+                    <div class="pt-2 flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Export Final Videos</h3>
+                        <p class="text-gray-400 text-lg">Download polished, ready-to-publish videos optimized for every platform (TikTok, YouTube, Instagram, etc.)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-6 bg-gradient-to-b from-transparent to-purple-900/10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Simple, Transparent Pricing</h2>
+            <p class="text-gray-400 text-lg mb-16">One-time payment, lifetime access</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="pricing-card rounded-xl p-8">
+                    <div class="mb-6 flex items-center justify-between">
+                        <h3 class="text-2xl font-bold">Windows Version</h3>
+                        <span class="badge-launch">Launch Offer</span>
+                    </div>
+
+                    <div class="mb-8 text-center">
+                        <div class="price-label">Regular price</div>
+                        <div class="price-old">$50</div>
+                        <div class="price-new">$20</div>
+                        <div class="price-savings">You save 60%</div>
+                        <div class="price-subtitle">Early users get lifetime access at this price</div>
+                    </div>
+
+                    <ul class="space-y-4 mb-8 text-left text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1">•</span>
+                            <span>1 device license</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1">•</span>
+                            <span>Full access to all features</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1">•</span>
+                            <span>Instant download after purchase</span>
+                        </li>
+                    </ul>
+
+                    <div class="urgency-text">Price increases soon. Early access closes once spots fill.</div>
+
+                    <a href="https://tanyan61.gumroad.com/l/dsyuoz" class="btn-primary w-full text-lg mt-6 inline-block hover:scale-105 transition-transform" target="_blank" rel="noopener noreferrer">Buy Now</a>
+                </div>
+
+                <div class="pricing-card rounded-xl p-8 macos-card">
+                    <div class="mb-6 flex items-center justify-between">
+                        <h3 class="text-2xl font-bold">macOS Version</h3>
+                        <span class="badge-coming">Coming Soon</span>
+                    </div>
+
+                    <p class="text-gray-300 leading-relaxed mb-4 font-medium">macOS version is in final stages</p>
+                    <p class="text-gray-300 leading-relaxed mb-6">Be among the first to access it</p>
+                    <p class="macos-subtitle">Windows version available now</p>
+
+                    <button class="btn-disabled mt-8">Coming Soon</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Frequently Asked Questions</h2>
+            <p class="text-center text-gray-400 text-lg mb-16">Everything you need to know about GloopAI</p>
+
+            <div class="glow-card rounded-xl p-8">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What operating systems does GloopAI support?</span>
+                        <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        GloopAI is currently available for Windows. The macOS version is under development and will be released soon.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do I need video editing experience?</span>
+                        <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Not at all! GloopAI is designed for creators of all skill levels. Our intuitive interface guides you through every step, and the AI handles the heavy lifting automatically.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is internet connection required to use GloopAI?</span>
+                        <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        GloopAI works primarily offline on your device. However, you'll need internet for initial activation and any cloud-based features. Most processing happens locally for maximum privacy and speed.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What is your refund policy?</span>
+                        <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Due to the nature of digital products, all purchases are non-refundable.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I use GloopAI on multiple devices?</span>
+                        <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Each license is valid for one device only. If you need to use GloopAI on multiple devices, you'll need to purchase additional licenses.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-20 px-6 border-t border-purple-500/20">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-8">
+                Start Creating <span class="bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">Viral Content</span> Today
+            </h2>
+            <p class="text-xl text-gray-400 text-center mb-12">Join creators worldwide who are automating their content workflow with GloopAI</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="pricing-card rounded-xl p-8">
+                    <div class="mb-6 flex items-center justify-between">
+                        <h3 class="text-2xl font-bold">Windows Version</h3>
+                        <span class="badge-launch">Launch Offer</span>
+                    </div>
+
+                    <div class="mb-8 text-center">
+                        <div class="price-label">Regular price</div>
+                        <div class="price-old">$50</div>
+                        <div class="price-new">$20</div>
+                        <div class="price-savings">You save 60%</div>
+                        <div class="price-subtitle">Early users get lifetime access at this price</div>
+                    </div>
+
+                    <div class="urgency-text mb-6">Price increases soon. Early access closes once spots fill.</div>
+                    <a href="https://tanyan61.gumroad.com/l/dsyuoz" class="btn-primary w-full px-10 py-3 hover:scale-105 transition-transform inline-block" target="_blank" rel="noopener noreferrer">Buy Now</a>
+                </div>
+                <div class="pricing-card rounded-xl p-8 macos-card">
+                    <div class="mb-6 flex items-center justify-between">
+                        <h3 class="text-2xl font-bold">macOS Version</h3>
+                        <span class="badge-coming">Coming Soon</span>
+                    </div>
+
+                    <p class="text-gray-300 leading-relaxed mb-4 font-medium">macOS version is in final stages</p>
+                    <p class="text-gray-300 leading-relaxed mb-6">Be among the first to access it</p>
+                    <p class="macos-subtitle">Windows version available now</p>
+                    <button class="btn-disabled mt-8">Coming Soon</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-purple-500/20 py-12 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-lg font-bold bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent mb-4">GloopAI</h3>
+                    <p class="text-gray-400 text-sm">Automate your content workflow with AI-powered ranking and editing.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-300">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><button onclick="openModal('termsModal')" class="hover:text-purple-400 transition cursor-pointer bg-none border-none p-0">Terms of Service</button></li>
+                        <li><button onclick="openModal('privacyModal')" class="hover:text-purple-400 transition cursor-pointer bg-none border-none p-0">Privacy Policy</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-300">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><button onclick="openModal('refundModal')" class="hover:text-purple-400 transition cursor-pointer bg-none border-none p-0">Refund Policy</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-300">Contact</h4>
+                    <p class="text-sm text-gray-400">
+                        For any queries or disputes, contact us at <a href="mailto:subjectunos1@gmail.com" class="hover:text-purple-400 transition">subjectunos1@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-purple-500/20 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 GloopAI. All rights reserved.</p>
+                <p>Crafted with precision for content creators</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Terms of Service Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Terms of Service</h2>
+                <button class="close-btn" onclick="closeModal('termsModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated:</strong> March 30, 2026</p>
+
+                <h3>1. Acceptance of Terms</h3>
+                <p>By purchasing, downloading, or using GloopAI ("the Product"), you agree to these Terms of Service. If you do not agree, you must not use the Product.</p>
+
+                <h3>2. Product Description</h3>
+                <p>GloopAI is a desktop software tool designed to assist with content creation workflows. It is provided "as is" without guarantees of performance, results, or outcomes.</p>
+
+                <h3>3. License & Usage</h3>
+                <ul>
+                    <li>Each purchase grants a single-user, non-transferable license</li>
+                    <li>You may not share, resell, distribute, or sublicense the Product or license key</li>
+                    <li>Unauthorized use may result in license termination without refund</li>
+                </ul>
+
+                <h3>4. No Guarantees or Promises</h3>
+                <p>We do not guarantee:</p>
+                <ul>
+                    <li>Viral content or performance</li>
+                    <li>Audience growth or engagement</li>
+                    <li>Income or business results</li>
+                </ul>
+                <p>All outcomes depend on user effort, strategy, and external factors beyond our control.</p>
+
+                <h3>5. Payments</h3>
+                <ul>
+                    <li>All payments are processed through third-party platforms (e.g., Gumroad)</li>
+                    <li>We do not store or manage your payment information</li>
+                    <li>By purchasing, you agree to the payment provider's terms</li>
+                </ul>
+
+                <h3>6. Refund Policy</h3>
+                <p>All purchases are final and non-refundable, except in cases of:</p>
+                <ul>
+                    <li>Verified technical issues preventing usage</li>
+                    <li>Duplicate purchases</li>
+                </ul>
+                <p>Refund requests are reviewed at our discretion.</p>
+
+                <h3>7. Limitation of Liability</h3>
+                <p>To the maximum extent permitted by law, GloopAI shall not be liable for:</p>
+                <ul>
+                    <li>Any indirect, incidental, or consequential damages</li>
+                    <li>Loss of data, revenue, or business opportunities</li>
+                    <li>Software incompatibility or system issues</li>
+                </ul>
+                <p>Our total liability shall not exceed the amount you paid for the Product.</p>
+
+                <h3>8. Updates & Changes</h3>
+                <p>We may update, modify, or discontinue features of the Product at any time without prior notice.</p>
+
+                <h3>9. Termination</h3>
+                <p>We reserve the right to suspend or terminate access if these Terms are violated, without refund.</p>
+
+                <h3>10. Contact</h3>
+                <p>For support or inquiries: <a href="mailto:subjectunos1@gmail.com" class="text-purple-400 hover:text-purple-300">subjectunos1@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Privacy Policy</h2>
+                <button class="close-btn" onclick="closeModal('privacyModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated:</strong> March 30, 2026</p>
+
+                <h3>1. Overview</h3>
+                <p>This Privacy Policy explains how GloopAI ("the Product") collects, uses, and protects your information. By using the Product, you agree to this policy.</p>
+
+                <h3>2. Information We Collect</h3>
+                <p>We collect only the minimum data required to operate the Product:</p>
+                <ul>
+                    <li>Email address (for license generation and verification)</li>
+                    <li>License-related data (license key, activation status)</li>
+                    <li>Basic usage data (for functionality and debugging, if applicable)</li>
+                </ul>
+                <p>We do not collect sensitive personal data such as passwords, financial information, or personal files.</p>
+
+                <h3>3. How We Use Your Information</h3>
+                <p>Your data is used strictly for:</p>
+                <ul>
+                    <li>Generating and verifying license keys</li>
+                    <li>Providing access to the Product</li>
+                    <li>Preventing misuse or unauthorized access</li>
+                    <li>Improving product functionality and reliability</li>
+                </ul>
+                <p>We do not use your data for advertising or resale.</p>
+
+                <h3>4. Payment Information</h3>
+                <p>All payments are processed by third-party platforms (e.g., Gumroad). We do not collect, store, or process your payment details.</p>
+
+                <h3>5. Data Storage & Security</h3>
+                <ul>
+                    <li>Your data is stored securely using third-party infrastructure (e.g., MongoDB Atlas)</li>
+                    <li>We take reasonable measures to protect your information</li>
+                    <li>However, no system is 100% secure, and we cannot guarantee absolute security</li>
+                </ul>
+
+                <h3>6. Data Sharing</h3>
+                <p>We do not sell, rent, or share your personal data with third parties, except:</p>
+                <ul>
+                    <li>When required to operate the Product (e.g., hosting providers)</li>
+                    <li>When required by law or legal process</li>
+                </ul>
+
+                <h3>7. Data Retention</h3>
+                <p>We retain your data only as long as necessary to provide the Product and its services. We may delete or anonymize data at our discretion.</p>
+
+                <h3>8. Your Responsibility</h3>
+                <p>You are responsible for keeping your license key secure. We are not responsible for misuse caused by sharing your credentials.</p>
+
+                <h3>9. Changes to This Policy</h3>
+                <p>We may update this Privacy Policy at any time. Continued use of the Product after updates constitutes acceptance of the revised policy.</p>
+
+                <h3>10. Contact</h3>
+                <p>For privacy-related questions or requests: <a href="mailto:subjectunos1@gmail.com" class="text-purple-400 hover:text-purple-300">subjectunos1@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Refund Policy Modal -->
+    <div id="refundModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Refund Policy</h2>
+                <button class="close-btn" onclick="closeModal('refundModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated:</strong> March 30, 2026</p>
+
+                <h3>1. No Refund Policy</h3>
+                <p>All purchases of GloopAI are final. Once a purchase is completed, no refunds will be issued.</p>
+
+                <h3>2. Digital Product Nature</h3>
+                <p>GloopAI is a digital software product delivered instantly after purchase. Due to the nature of digital goods, it cannot be returned, and access cannot be revoked once delivered.</p>
+
+                <h3>3. Exceptions (Very Limited)</h3>
+                <p>Refunds may be considered only in the following cases:</p>
+                <ul>
+                    <li>Duplicate payment for the same product</li>
+                    <li>Verified technical issue where the Product does not function at all and no fix can be provided</li>
+                </ul>
+                <p>All such cases are reviewed at our sole discretion.</p>
+
+                <h3>4. Non-Refundable Situations</h3>
+                <p>Refunds will not be provided for:</p>
+                <ul>
+                    <li>Change of mind after purchase</li>
+                    <li>Lack of expected results or performance</li>
+                    <li>User error or misunderstanding of the Product</li>
+                    <li>Compatibility issues with your device or environment</li>
+                    <li>Failure to read product description or requirements</li>
+                </ul>
+
+                <h3>5. Chargebacks</h3>
+                <p>Unauthorized chargebacks or disputes may result in:</p>
+                <ul>
+                    <li>Immediate license suspension</li>
+                    <li>Permanent access restriction</li>
+                </ul>
+
+                <h3>6. Contact</h3>
+                <p>For refund-related queries: <a href="mailto:subjectunos1@gmail.com" class="text-purple-400 hover:text-purple-300">subjectunos1@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal when clicking outside of modal-content
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // FAQ Toggle Functionality
+        function toggleFAQ(element) {
+            const question = element;
+            const answer = question.nextElementSibling;
+            const icon = question.querySelector('.toggle-icon');
+
+            question.parentElement.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                if (otherAnswer !== answer) {
+                    otherAnswer.classList.remove('active');
+                }
+            });
+
+            question.parentElement.querySelectorAll('.toggle-icon').forEach(otherIcon => {
+                if (otherIcon !== icon) {
+                    otherIcon.classList.remove('active');
+                }
+            });
+
+            answer.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        // Button click handlers
+        document.querySelectorAll('.btn-secondary').forEach(button => {
+            button.addEventListener('click', function() {
+                // Scroll to "How It Works" section
+                const target = document.querySelector('#how-it-works');
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
